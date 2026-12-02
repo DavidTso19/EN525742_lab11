@@ -527,7 +527,7 @@ fir2_instance : fir_compiler_1
 
 -- IMAG data goes on left channel and REAL data goes on right channel.
 m_axis_tdata <= (fir2_data_o(39 downto 24) & fir2_data_o(15 downto 0));
-m_axis_tvalid <= fir2_valid_o;
+m_axis_tvalid <= fir2_valid_o when slv_reg2(1) = '1' else '0'; -- Force to 0 if enable bit in control register is not set.
 
 -- 32-bit free running counter which is counting clocks
 process(s_axi_aclk)

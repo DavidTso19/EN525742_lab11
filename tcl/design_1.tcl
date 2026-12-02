@@ -694,11 +694,11 @@ connect_bd_intf_net -intf_net [get_bd_intf_nets ps7_0_axi_periph_M01_AXI] [get_b
   [get_bd_pins ps7_0_axi_periph/M00_ACLK] \
   [get_bd_pins system_ila_0/clk] \
   [get_bd_pins xpm_cdc_gen_0/dest_clk] \
-  [get_bd_pins full_radio_0/s00_axi_aclk] \
   [get_bd_pins axi_fifo_mm_s_0/s_axi_aclk] \
   [get_bd_pins ps7_0_axi_periph/M01_ACLK] \
   [get_bd_pins axis_broadcaster_0/aclk] \
-  [get_bd_pins rst_clk125_125M/slowest_sync_clk]
+  [get_bd_pins rst_clk125_125M/slowest_sync_clk] \
+  [get_bd_pins full_radio_0/s00_axi_aclk]
   connect_bd_net -net xlconstant_0_dout  [get_bd_pins xlconstant_0/dout] \
   [get_bd_pins axi_fifo_mm_s_0/axi_str_rxd_tlast]
   connect_bd_net -net xpm_cdc_gen_0_dest_rst_out  [get_bd_pins xpm_cdc_gen_0/dest_rst_out] \
