@@ -1,4 +1,7 @@
+// Student: David Tso
 // Lab 11
+// This script continously monitors the radio FIFO
+// and sends data via UDP.
 // Some code generated with AI.
 
 #include <stdio.h>
@@ -21,19 +24,15 @@
 static int sock = -1;
 static struct sockaddr_in dest; // Used to store info about destination computer.
 
-// Radio peripheral register offsets
-#define RADIO_TUNER_FAKE_ADC_PINC_OFFSET 0
-#define RADIO_TUNER_TUNER_PINC_OFFSET 1
-#define RADIO_TUNER_CONTROL_REG_OFFSET 2
-#define RADIO_TUNER_TIMER_REG_OFFSET 3
-#define RADIO_PERIPH_ADDRESS 0x43c00000
-
 // AXI FIFO register offsets
 // See "AXI4-Stream FIFO v4.3 LogiCORE IP Product Guide" for register details.
 #define AXI_FIFO_RDFO_OFFSET (0x1c / 4) // Receive Data FIFO Occupancy Register (i.e. FIFO count register)
 #define AXI_FIFO_RDFD_OFFSET (0x20 / 4) // Receive Data FIFO Data Read Port
 #define AXI_FIFO_ISR_OFFSET (0x00 / 4) // Status Register
 #define AXI_FIFO_ADDRESS 0x43c10000
+
+// Function prototypes
+void udp_close(void);
 
 // Initialize UDP socket and destination
 int udp_init(const char *dest_ip)
@@ -169,9 +168,8 @@ int main(int argc, char *argv[])
     }
     
     // first, get a pointer to the peripheral base address using /dev/mem and the function mmap
-    volatile unsigned int *my_periph = get_a_pointer(RADIO_PERIPH_ADDRESS);
     volatile unsigned int *axi_fifo = get_a_pointer(AXI_FIFO_ADDRESS);
-    if (my_periph == NULL || axi_fifo == NULL)
+    if (axi_fifo == NULL)
     {
         printf("Failed to initialize peripherals.\n");
         return 1;
@@ -207,7 +205,6 @@ int main(int argc, char *argv[])
     udp_close();
 
     // Release the peripherals we mapped in beginning.
-    munmap((void *)my_periph, 4096);
     munmap((void *)axi_fifo, 4096);
 
     printf("Finished\n");
